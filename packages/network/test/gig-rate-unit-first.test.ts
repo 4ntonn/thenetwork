@@ -39,3 +39,11 @@ test.each([
   expect(draft.rateMinCents).toBeUndefined();
   expect(draft.rateMaxCents).toBeUndefined();
 });
+
+test.each([
+  "budget 20 dollars for gas, pay 30 dollars hourly",
+  "30 dollars hourly plus 10 dollars for gas",
+])("a unitless dollar amount without a leading rate unit keeps the suffix rate: %s", rate => {
+  expect(parseGigPosting(rate)).toMatchObject({ rateUnit: "hourly", rateMinCents: 3000, rateMaxCents: 3000 });
+  expect(parseGigPosting(rate).rateConflict).toBeUndefined();
+});
