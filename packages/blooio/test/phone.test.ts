@@ -12,6 +12,9 @@ describe("phone normalization", () => {
     expect(toE164("+44 (0)20 7946 0958")).toBe("+442079460958");
     expect(normalizeAddress("0044 (0)20 7946 0958")).toBe("+442079460958");
     expect(toE164("+33 (0)1 42 68 53 00")).toBe("+33142685300");
+    expect(toE164("+49 (0)30 901820")).toBe("+4930901820");
+    expect(toE164("+31 (0)20 123 4567")).toBe("+31201234567");
+    expect(normalizeAddress("00353 (0)1 234 5678")).toBe("+35312345678");
     expect(toE164("(0)20 7946 0958")).toBeNull();
     expect(toE164("+1 (0)212 555 0101")).not.toBe("+12125550101");
   });
