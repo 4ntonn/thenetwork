@@ -40,7 +40,7 @@ export function careerMarket(week: number, snapshot: EngineInput, cfgIn: EngineC
   }
   const pairs = [...best.values()].sort((a, b) => (a.cand < b.cand ? -1 : a.cand > b.cand ? 1 : a.job < b.job ? -1 : a.job > b.job ? 1 : 0));
   const load = new Map<MemberId, { proposals: number; room: number }>();
-  for (const p of r.proposals) for (const id of p.participants) {
+  for (const p of r.proposals) if (p.lane !== "Cofounder") for (const id of p.participants) {
     const cur = load.get(id) ?? { proposals: 0, room: roomOf(id) };
     load.set(id, { ...cur, proposals: cur.proposals + 1 });
   }
